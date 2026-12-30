@@ -1,0 +1,16 @@
+# Konfigurasi lokal & kredensial (jangan pernah di-commit)
+config.php
+.env
+.env.*
+
+# Skrip setup admin sementara (harus dihapus setelah dipakai)
+buat_admin.php
+
+# File sementara, log, dan editor
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

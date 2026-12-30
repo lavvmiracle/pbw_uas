@@ -1,0 +1,29 @@
+# Nonaktifkan directory listing
+Options -Indexes
+
+# Blokir akses HTTP langsung ke file konfigurasi, SQL, dan file tersembunyi
+<FilesMatch "^(config\.php|config\.example\.php|\.gitignore|\.env.*)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<FilesMatch "\.(sql|md|log)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Blokir akses langsung ke folder internal (classes, controllers, views, database)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(classes|controllers|views|database)/ - [F,L]
+</IfModule>
